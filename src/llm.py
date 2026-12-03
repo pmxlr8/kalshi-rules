@@ -1,6 +1,7 @@
 import hashlib, json, os, random, re, threading, time
 from collections import deque
-from openai import OpenAI, RateLimitError, APIError
+from openai import (OpenAI, RateLimitError, APIError, AuthenticationError, PermissionDeniedError, NotFoundError,
+                    BadRequestError)
 from config import ROOT, RUNS, REASONING, MIN_COMPLETION
 
 def load_env():
@@ -68,6 +69,17 @@ def provider(model=""):
         return "gemini"
     return os.environ.get("LLM_PROVIDER", "groq").lower()
 
+# A wrong or missing key, no access, or an unknown model fails the same way every time: raise at once instead of
+# retrying (before Dec 3 a 401 was retried 40 times, about 20 minutes). Other errors, 400 included, retry as before.
+NO_RETRY = (AuthenticationError, PermissionDeniedError, NotFoundError)
+
+class CacheMiss(RuntimeError):
+    """A cache-only client was asked for a call that is not in the cache."""
+
+def has_key(model):
+    """True if the API key for this model's provider is set (in the environment or .env)."""
+    return bool(os.environ.get(PROVIDERS[provider(model)][1], "").strip())
+
 def wait_seconds(msg):
     """Parse Groq's 'try again in 1h2m3.4s' (or '850ms') or Gemini's 'retry in 23.4s' into seconds. None if absent."""
     g = re.search(r"retry(?:Delay)?['\"]?:?\s*(?:in\s*)?['\"]?([\d.]+)s", msg)
@@ -82,7 +94,8 @@ def wait_seconds(msg):
     return total
 
 class LLM:
-    def __init__(self, model, base_url=None, key_env=None, cache_path=RUNS / "cache.jsonl"):
+    def __init__(self, model, base_url=None, key_env=None, cache_path=RUNS / "cache.jsonl", cache_only=False):
+        self.cache_only = cache_only  # True: replay cached calls only; a miss raises CacheMiss (no API call)
         self.provider = provider(model)
         default_url, default_key = PROVIDERS[self.provider]
         self.model = model
@@ -105,6 +118,8 @@ class LLM:
         hit = self.cache.get(key)
         if hit:
             return {**hit, "text": visible(self.model, hit["text"]), "cached": True}
+        if self.cache_only:
+            raise CacheMiss(f"{self.model}: this call is not in the cache")
         extra = {"reasoning_effort": effort} if effort else {}
         seed = {"seed": sample} if self.provider != "gemini" else {}  # the Gemini API rejects the seed field
         send = messages
@@ -133,8 +148,12 @@ class LLM:
                        "latency": round(time.time() - t0, 3)}
                 self.cache.put(key, val)
                 return {**val, "text": visible(self.model, val["text"]), "cached": False}
+            except NO_RETRY:
+                raise
             except (RateLimitError, APIError) as e:
                 msg = str(e)
+                if isinstance(e, BadRequestError) and ("api key" in msg.lower() or "api_key" in msg.lower()):
+                    raise  # the Gemini API answers a wrong key with 400 ("API key not valid"); other 400s retry as before
                 if os.environ.get("LLM_LOG_LIMITS") == "1":  # print the provider's limit message (it names the quota)
                     print(f"  [{self.model}] {type(e).__name__}: {msg[:600]}", flush=True)
                 daily = "per day" in msg or "(TPD)" in msg or "(RPD)" in msg or "PerDay" in msg

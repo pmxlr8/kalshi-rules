@@ -129,6 +129,52 @@ def evaluate_spec(spec, value):
         return "ABSTAIN"
     return "YES" if ok else "NO"
 
+# Value check in code for a fixed-layout report (the NWS climate report). The contract names its row: MAXIMUM for a
+# high, MINIMUM for a low. On that row the observed value comes first: "MAXIMUM 75 5:11 PM 87 2015 70 5 68" is observed
+# 75, then the time, record 87 (2015), normal 70, departure 5 and last year 68. Times ("5:11"; "1151 PM" is not first)
+# and "MM" (missing) are not read as values; "87R" is 87.
+NUM_TOKEN = re.compile(r"(?<![\w.:/])(-?\d+(?:\.\d+)?)R?(?![\w.:/])")
+
+# a day after a month name is part of a label or a date ("SINCE JAN 1", "NOVEMBER 15 2026"), not a value
+DATE = re.compile(r"\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s+\d{1,2}(?:,?\s+\d{4})?(?![\d.])")
+def line_numbers(line):
+    return [float(m.group(1)) for m in NUM_TOKEN.finditer(DATE.sub(" ", line or ""))]
+
+def value_check(evidence, value, row):
+    """Check an extracted value on the report row the contract names (row: "MAXIMUM" or "MINIMUM"). "status" is
+    ok: the value is the row's first number (the observed value);
+    replace: the value is later on the row (time, record, normal, departure or last year); "suggested" is the first number;
+    other_row: the value is on another row (for example precipitation); not_found: it is not in the report.
+    replace, other_row and not_found are flagged; only replace comes with a new value (the others go to a person).
+    no_value: nothing was extracted; no_row: the evidence has no such row (not an NWS report); missing: the row's
+    observed value is MM. "line" is the line the decision used."""
+    if value is None:
+        return {"status": "no_value"}
+    lines = [l.strip() for l in (evidence or "").splitlines()]
+    pat = re.compile(rf"{re.escape(row.upper())}\s+(?:MM\b|-?\d)")
+    i = next((k for k, l in enumerate(lines) if pat.match(l)), None)
+    if i is None:
+        return {"status": "no_row"}
+    if re.match(rf"{re.escape(row.upper())}\s+MM\b", lines[i]):
+        return {"status": "missing", "line": lines[i]}
+    nums = line_numbers(lines[i])
+    if abs(nums[0] - value) < 1e-9:
+        return {"status": "ok", "line": lines[i]}
+    if any(abs(x - value) < 1e-9 for x in nums[1:]):
+        return {"status": "replace", "line": lines[i], "suggested": nums[0]}
+    # the line the value most likely came from: one where it comes first, else any line that has it
+    other = [(l, line_numbers(l)) for k, l in enumerate(lines) if k != i]
+    hit = next((l for l, xs in other if xs and abs(xs[0] - value) < 1e-9), None) or \
+        next((l for l, xs in other if any(abs(x - value) < 1e-9 for x in xs)), None)
+    return {"status": "other_row", "line": hit} if hit else {"status": "not_found"}
+
+FLAGGED = ("replace", "other_row", "not_found")
+
+def checked_value(evidence, value, row):
+    """The value after the check: only a value found later on the contract's row is replaced (by the row's first number)."""
+    c = value_check(evidence, value, row)
+    return (c["suggested"] if c["status"] == "replace" else value), c
+
 CMP_WORDS = [("greater than or equal", ">="), ("at least", ">="), ("≥", ">="), ("=>", ">="), (">=", ">="),
              ("less than or equal", "<="), ("at most", "<="), ("≤", "<="), ("=<", "<="), ("<=", "<="),
              ("greater", ">"), ("above", ">"), ("more than", ">"), ("exceed", ">"), (">", ">"),

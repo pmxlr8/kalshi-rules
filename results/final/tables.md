@@ -578,6 +578,267 @@
 }
 ```
 
+### fixes
+```
+{
+ "value_check": {
+  "C4": {
+   "items": 138,
+   "weather_items": 78,
+   "extracted": 78,
+   "wrong_value": 24,
+   "ok": 54,
+   "replace": 6,
+   "other_row": 11,
+   "not_found": 7,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 24,
+   "flagged_wrong_value": 24,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 6,
+   "gains_right_value": 2,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [
+    {
+     "item": "KXHIGHAUS-26OCT20-T88",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXHIGHAUS-26OCT20-T81",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXHIGHAUS-26OCT20-B87.5",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXHIGHAUS-26OCT20-B85.5",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXHIGHAUS-26OCT20-B83.5",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXHIGHAUS-26OCT20-B81.5",
+     "status": "other_row",
+     "value": 0.0,
+     "new": 0.0,
+     "true": 84.0,
+     "line": "YESTERDAY        0.00          3.79 1993   0.17  -0.17     0.00"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-T41",
+     "status": "not_found",
+     "value": 34.0,
+     "new": 34.0,
+     "true": 38.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-T34",
+     "status": "other_row",
+     "value": 34.72,
+     "new": 34.72,
+     "true": 38.0,
+     "line": "SINCE JAN 1     41.72                     43.18  -1.46    34.72"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-B40.5",
+     "status": "other_row",
+     "value": 34.72,
+     "new": 34.72,
+     "true": 38.0,
+     "line": "SINCE JAN 1     41.72                     43.18  -1.46    34.72"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-B38.5",
+     "status": "other_row",
+     "value": 34.72,
+     "new": 34.72,
+     "true": 38.0,
+     "line": "SINCE JAN 1     41.72                     43.18  -1.46    34.72"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-B36.5",
+     "status": "other_row",
+     "value": 34.72,
+     "new": 34.72,
+     "true": 38.0,
+     "line": "SINCE JAN 1     41.72                     43.18  -1.46    34.72"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV14-B34.5",
+     "status": "other_row",
+     "value": 34.72,
+     "new": 34.72,
+     "true": 38.0,
+     "line": "SINCE JAN 1     41.72                     43.18  -1.46    34.72"
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-T53",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-T46",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-B52.5",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-B50.5",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-B48.5",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26NOV07-B46.5",
+     "status": "not_found",
+     "value": 32.0,
+     "new": 32.0,
+     "true": 49.0,
+     "line": null
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-T62",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-T55",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-B57.5",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-B61.5",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-B59.5",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    },
+    {
+     "item": "KXLOWTNYC-26OCT03-B55.5",
+     "status": "replace",
+     "value": 56.0,
+     "new": 59.0,
+     "true": 59.0,
+     "line": "MINIMUM         59   1159 PM  38    1888  56      3       54"
+    }
+   ],
+   "replay_mismatch": 0,
+   "correct_before": 130,
+   "correct_after": 132,
+   "correct_layout_parser": 138,
+   "acc_before": 0.942,
+   "acc_after": 0.9565,
+   "acc_layout_parser": 1.0
+  },
+  "E4": {
+   "events": 71,
+   "contracts": 710,
+   "weather_events": 50,
+   "weather_contracts": 300,
+   "extracted": 50,
+   "wrong_value": 8,
+   "ok": 42,
+   "replace": 1,
+   "other_row": 3,
+   "not_found": 4,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 8,
+   "flagged_wrong_value": 8,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 1,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [
+    {
+     "event": "KXHIGHLAX-26OCT28",
+     "status": "not_found",
+     "value": 77.0,
+     "new": 77.0,
+     "true": 75.0,
+     "line": null
+    },
+    {
+     "
+```
+
 ### events (test)
 ```
 {
@@ -1056,6 +1317,95 @@
  "no_on_yes": 0,
  "no_answer": 0,
  "by_domain": {}
+}
+```
+
+### fixes
+```
+{
+ "value_check": {
+  "C4": {
+   "items": 138,
+   "weather_items": 78,
+   "extracted": 78,
+   "wrong_value": 0,
+   "ok": 78,
+   "replace": 0,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 0,
+   "flagged_wrong_value": 0,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 0,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [],
+   "replay_mismatch": 0,
+   "correct_before": 138,
+   "correct_after": 138,
+   "correct_layout_parser": 138,
+   "acc_before": 1.0,
+   "acc_after": 1.0,
+   "acc_layout_parser": 1.0
+  },
+  "E4": {
+   "events": 75,
+   "contracts": 970,
+   "weather_events": 50,
+   "weather_contracts": 300,
+   "extracted": 50,
+   "wrong_value": 0,
+   "ok": 50,
+   "replace": 0,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 0,
+   "flagged_wrong_value": 0,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 0,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [],
+   "replay_mismatch": 0,
+   "weather_correct_before": 300,
+   "weather_correct_after": 300,
+   "weather_all_right_before": 50,
+   "weather_all_right_after": 50,
+   "all_right_before": 75,
+   "all_right_after": 75,
+   "correct_before": 970,
+   "correct_after": 970,
+   "acc_before": 1.0,
+   "acc_after": 1.0,
+   "weather_acc_before": 1.0,
+   "weather_acc_after": 1.0,
+   "pair_after_vs_e1": {
+    "a": "E4_value_check",
+    "b": "E1_direct",
+    "events": 75,
+    "contracts": 970,
+    "diff": 0.033,
+    "lo": 0.0205,
+    "hi": 0.0487,
+    "a_better": 20,
+    "b_better": 0,
+    "events_e4_better": 20,
+    "events_e1_better": 0
+   }
+  }
+ },
+ "router": null,
+ "stale": false
 }
 ```
 
@@ -1624,6 +1974,168 @@
 }
 ```
 
+### fixes
+```
+{
+ "value_check": {
+  "C4": {
+   "items": 138,
+   "weather_items": 78,
+   "extracted": 77,
+   "wrong_value": 0,
+   "ok": 77,
+   "replace": 0,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 1,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 0,
+   "flagged_wrong_value": 0,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 0,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [],
+   "replay_mismatch": 0,
+   "correct_before": 137,
+   "correct_after": 137,
+   "correct_layout_parser": 138,
+   "acc_before": 0.9928,
+   "acc_after": 0.9928,
+   "acc_layout_parser": 1.0
+  },
+  "E4": {
+   "events": 75,
+   "contracts": 970,
+   "weather_events": 50,
+   "weather_contracts": 300,
+   "extracted": 50,
+   "wrong_value": 4,
+   "ok": 46,
+   "replace": 4,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 4,
+   "flagged_wrong_value": 4,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 4,
+   "gains_right_value": 8,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [
+    {
+     "event": "KXHIGHAUS-26NOV11",
+     "status": "replace",
+     "value": 87.0,
+     "new": 75.0,
+     "true": 75.0,
+     "line": "MAXIMUM         75   5:11 PM  87    2015  73      2       75"
+    },
+    {
+     "event": "KXHIGHLAX-26NOV02",
+     "status": "replace",
+     "value": 96.0,
+     "new": 73.0,
+     "true": 73.0,
+     "line": "MAXIMUM         73   3:00 PM  96    1997  73      0       67"
+    },
+    {
+     "event": "KXHIGHLAX-26OCT30",
+     "status": "replace",
+     "value": 92.0,
+     "new": 72.0,
+     "true": 72.0,
+     "line": "MAXIMUM         72   1:41 PM  92    1962  74     -2       84"
+    },
+    {
+     "event": "KXHIGHPHIL-26OCT18",
+     "status": "replace",
+     "value": 85.0,
+     "new": 61.0,
+     "true": 61.0,
+     "line": "MAXIMUM         61   3:56 PM  85    1908  66     -5       72"
+    }
+   ],
+   "replay_mismatch": 0,
+   "weather_correct_before": 292,
+   "weather_correct_after": 300,
+   "weather_all_right_before": 46,
+   "weather_all_right_after": 50,
+   "all_right_before": 71,
+   "all_right_after": 75,
+   "correct_before": 962,
+   "correct_after": 970,
+   "acc_before": 0.9918,
+   "acc_after": 1.0,
+   "weather_acc_before": 0.9733,
+   "weather_acc_after": 1.0,
+   "pair_after_vs_e1": {
+    "a": "E4_value_check",
+    "b": "E1_direct",
+    "events": 75,
+    "contracts": 970,
+    "diff": 0.001,
+    "lo": 0.0,
+    "hi": 0.0035,
+    "a_better": 1,
+    "b_better": 0,
+    "events_e4_better": 1,
+    "events_e1_better": 0
+   }
+  }
+ },
+ "router": {
+  "C1_vs_C4": {
+   "dev_items": 84,
+   "dev_cells": 3,
+   "default": "C4_spec_code_r",
+   "test_items": 138,
+   "test_events": 20,
+   "methods": {
+    "C1_direct_r": {
+     "acc": 0.9638,
+     "tok": 670.6667
+    },
+    "C4_spec_code_r": {
+     "acc": 0.9928,
+     "tok": 1141.0652
+    }
+   },
+   "router": {
+    "acc": 0.9928,
+    "lo": 0.9762,
+    "hi": 1.0,
+    "tok": 1141.0652,
+    "routed_to": {
+     "C4_spec_code_r": 138
+    }
+   },
+   "oracle_best_per_item": 1.0,
+   "best_single_on_test": "C4_spec_code_r",
+   "router_minus_default": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 138
+   },
+   "picks": {
+    "weather|between": "C4_spec_code_r",
+    "weather|greater": "C4_spec_code_r",
+    "weather|less": "C4_spec_code_r"
+   }
+  }
+ },
+ "stale": false
+}
+```
+
 ### events (test)
 ```
 {
@@ -2090,6 +2602,139 @@
  "no_on_yes": 0,
  "no_answer": 0,
  "by_domain": {}
+}
+```
+
+### fixes
+```
+{
+ "value_check": {
+  "C4": {
+   "items": 504,
+   "weather_items": 300,
+   "extracted": 300,
+   "wrong_value": 0,
+   "ok": 300,
+   "replace": 0,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 0,
+   "flagged_wrong_value": 0,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 0,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [],
+   "replay_mismatch": 0,
+   "correct_before": 504,
+   "correct_after": 504,
+   "correct_layout_parser": 504,
+   "acc_before": 1.0,
+   "acc_after": 1.0,
+   "acc_layout_parser": 1.0
+  },
+  "E4": {
+   "events": 75,
+   "contracts": 970,
+   "weather_events": 50,
+   "weather_contracts": 300,
+   "extracted": 50,
+   "wrong_value": 0,
+   "ok": 50,
+   "replace": 0,
+   "other_row": 0,
+   "not_found": 0,
+   "no_value": 0,
+   "no_row": 0,
+   "missing": 0,
+   "flagged": 0,
+   "flagged_wrong_value": 0,
+   "false_alarms": 0,
+   "ok_wrong_value": 0,
+   "replaced_right": 0,
+   "gains_right_value": 0,
+   "gains_still_wrong_value": 0,
+   "losses": 0,
+   "cases": [],
+   "replay_mismatch": 0,
+   "weather_correct_before": 300,
+   "weather_correct_after": 300,
+   "weather_all_right_before": 50,
+   "weather_all_right_after": 50,
+   "all_right_before": 75,
+   "all_right_after": 75,
+   "correct_before": 970,
+   "correct_after": 970,
+   "acc_before": 1.0,
+   "acc_after": 1.0,
+   "weather_acc_before": 1.0,
+   "weather_acc_after": 1.0,
+   "pair_after_vs_e1": {
+    "a": "E4_value_check",
+    "b": "E1_direct",
+    "events": 75,
+    "contracts": 970,
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "a_better": 0,
+    "b_better": 0,
+    "events_e4_better": 0,
+    "events_e1_better": 0
+   }
+  }
+ },
+ "router": {
+  "C1_vs_C4": {
+   "dev_items": 162,
+   "dev_cells": 7,
+   "default": "C1_direct_r",
+   "test_items": 504,
+   "test_events": 75,
+   "methods": {
+    "C1_direct_r": {
+     "acc": 1.0,
+     "tok": 619.4742
+    },
+    "C4_spec_code_r": {
+     "acc": 1.0,
+     "tok": 955.6528
+    }
+   },
+   "router": {
+    "acc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "tok": 619.4742,
+    "routed_to": {
+     "C1_direct_r": 504
+    }
+   },
+   "oracle_best_per_item": 1.0,
+   "best_single_on_test": "C1_direct_r",
+   "router_minus_default": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 504
+   },
+   "picks": {
+    "econ|greater": "C1_direct_r",
+    "fin|between": "C1_direct_r",
+    "fin|greater": "C1_direct_r",
+    "fin|greater_or_equal": "C1_direct_r",
+    "weather|between": "C1_direct_r",
+    "weather|greater": "C1_direct_r",
+    "weather|less": "C1_direct_r"
+   }
+  }
+ },
+ "stale": false
 }
 ```
 

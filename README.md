@@ -70,22 +70,52 @@ Weather source (Nov 30): the weather rules name the NWS station report (for exam
 weather items (`selftest.py`). The report pattern now also reads a value with a record mark ("87R"); this changed only
 the departure field of the 6 items of one Denver day, and no reported number.
 
+**Fixes tested on the saved outputs (Dec 3, no API calls).** `src/cache_fixes.py` re-scores the saved test outputs
+with three items of the report's future work and writes `results/final/fixes.json` (merged into `numbers.json` under
+`<model>/fixes`, with a `stale` flag if the test items or events change; no earlier number changes). Report: Section 10 and Table 7. These results are exploratory: the fixes were
+chosen after seeing the test errors, so new events must confirm them.
+- Value check in code (`methods.value_check`): the contract names its NWS report row (MAXIMUM for a high, MINIMUM for a
+  low), and on that row the observed value comes first. A value later on that row (time, record, normal, departure,
+  last year) is replaced by the row's first number; a value from another row, or not in the report, is flagged for a
+  person and kept. Of 733 extracted weather values 36 are wrong: all 36 are flagged (no false alarm), 11 are replaced,
+  all correctly, and 25 go to a person. gpt-oss 20B E4 goes from 99.2% to 100.0% (all 75 events), ALLaM 2 7B C4 from
+  94.2% to 95.7%. On this source the check cannot err (the row's first number is the settled value on every study
+  report); a parser that always uses it reads every value but needs new code for each source.
+- One spec per call, one value per event (ALLaM 2 7B): each contract's saved C4 spec applied to E4's value. Weather
+  events 69.3% -> 95.3% (+26.0 points [+19.7, +32.0]); 43 of 50 events fully right instead of 11.
+- Router learned on 162 dev items (one method per cell of domain and rule type, 7 cells; both are known before
+  extraction): choosing C1 or C4 ties always-C4. With C2 added, ALLaM 2 7B gets 93.5% vs 94.2% for always-C4 on the
+  same 138 test contracts (-0.7 points [-2.4, 0.0]), so this router does not improve accuracy. An earlier version also
+  used `near`, which is measured from the gold value; a router cannot know it before extraction.
+
+**Tests and CI.** `pip install pytest==9.2.0 && python3 -m pytest -q` (16 tests, scripted model replies, about 1 s). `.github/workflows/ci.yml` runs
+the tests and `selftest.py`, rebuilds every number from the committed outputs with no API key, and fails if
+`results/final/` differs from the committed files.
+
+**Other branch.** Abhinav's Milestone 3 loop experiments (Llama 3.1 8B on Ollama, a three-level evaluator and a lab
+notebook) are on the `m3-loops` branch: https://github.com/ebbynav/kalshi-rules/tree/m3-loops. They are not part of
+the final report.
+
 ```bash
 ./run_final.sh                        # dev check of the robust layer (ALLaM 2 7B, gpt-oss 20B)
 ./run_allam_final.sh                  # ALLaM 2 7B: test subset, events, then the rest of the test split
 ./run_final2.sh                       # Qwen 3.8 27B and gpt-oss 20B: test subset and events, in order of value per token
 ./run_final3.sh                       # Qwen 3.8 27B: E2 (chain of thought) on all test events
 MODEL=gemma-4-31b-it ./run_gemini.sh  # Gemma 4 31B: all test items, events, dev check (needs GEMINI_API_KEY in .env)
+pip install pytest==9.2.0 && python3 -m pytest -q   # unit tests (no API calls)
 cd src && python3 selftest.py && python3 lenient_e4.py --models allam-2-7b,qwen/qwen3.8-27b,openai/gpt-oss-20b,gemma-4-31b-it \
-  && python3 final_report.py && python3 final_fig.py
+  && python3 cache_fixes.py && python3 final_report.py && python3 final_fig.py
 cd ../docs && node make_final_pdf.js           # docs/Final_Report.pdf (DRAFT=1 marks numbers still pending)
 docs/neurips/build.sh                          # docs/neurips/main.pdf: the submitted report (NeurIPS 2026 style, 8 pages)
 streamlit run src/app.py                       # demo: one contract, a whole event, result tables
 ```
 Every number in the final report is read from `results/final/numbers.json` (strict scoring, paired differences with
-95% intervals from a bootstrap over events). The demo replays the saved test outputs by default, so it needs no API key.
+95% intervals from a bootstrap over events). The demo replays the saved test outputs by default, so it needs no API key; in Live mode without a key it replays
+cached calls and says so for any call that is not cached. It also shows the value check, a what-if value for C4, and
+the one-spec-per-call column for whole events.
 The course limits the report to 8 pages in NeurIPS format, so `docs/neurips/main.tex` is the submitted report; it
 takes its numbers and figures from `docs/Final_Report.pdf` (the longer HTML version) and `docs/final_*.svg`.
+`docs/Final_Report.pdf` predates the Dec 3 additions (Section 10 of `main.pdf`).
 
 ## "When" features (`features.py`)
 Threshold type, distance to the threshold in ladder steps (`near` = within 1 step), domain, whether a distractor
@@ -93,7 +123,8 @@ number in the report would flip the answer (`distractor_flip`), departure from n
 (the no-evidence answer B1 is wrong).
 
 The router in `analysis.py` picks a method per cell on dev and is scored on test. Both splits are cut to items that
-have every candidate method, and ties go to the lower mean tokens per item.
+have every candidate method, and ties go to the lower mean tokens per item. Cells use only what is known before
+extraction (domain and rule type); `near` uses the gold value, so it is kept for subgroup analysis only.
 
 ## Run
 Tested with Python 3.13.12; `requirements.txt` pins the exact package versions. Data files are Parquet.

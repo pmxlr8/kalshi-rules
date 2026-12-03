@@ -61,8 +61,9 @@ def shared(df, cands):
     ok = d.groupby("item_id").method.nunique() == len(cands)
     return d[d.item_id.isin(ok[ok].index)]
 
-def router(dev, test, cands=("C2_cot", "C4_spec_code"), keys=("domain", "strike_type", "near")):
+def router(dev, test, cands=("C2_cot", "C4_spec_code"), keys=("domain", "strike_type")):
     """Pick a method per cell on dev; ties go to the lower mean tokens per item.
+    Route only on what is known before extraction: `near` is measured from the gold value, so it is not a key.
     Dev and test are both cut to items that have every candidate, so all methods see the same items."""
     keys = list(keys)
     dv, ts = shared(dev, cands), shared(test, cands).copy()

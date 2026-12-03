@@ -1,0 +1,31 @@
+# Checks that every reported number rebuilds from the committed model outputs, with no API key and no API calls.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"  # 3.13.12 (used for the results) has no build for the current runners
+          cache: pip
+      - name: Install pinned packages
+        run: pip install -r requirements.txt pytest==9.2.0
+      - name: Unit tests (scripted model replies, no API calls)
+        run: python -m pytest -q
+      - name: Data self-test (gold specs reproduce every study outcome)
+        working-directory: src
+        run: python selftest.py
+      - name: Rebuild every number from the committed outputs
+        working-directory: src
+        run: |
+          python lenient_e4.py --models allam-2-7b,qwen/qwen3.8-27b,openai/gpt-oss-20b,gemma-4-31b-it
+          python cache_fixes.py
+          python final_report.py
+      - name: The rebuilt numbers must equal the committed ones
+        run: git diff --exit-code -- results/final/

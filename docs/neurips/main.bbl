@@ -10,38 +10,29 @@ M~Saiful Bari, Yazeed Alnumay, Norah~A. Alzahrani, et~al.
 \newblock {ALLaM}: Large language models for {Arabic} and {English}.
 \newblock \emph{arXiv preprint arXiv:2407.15390}, 2024.
 
-\bibitem[Bosse et~al.(2026)Bosse, M{\"u}hlbacher, Wildman, Phillips, and
-  Schwarz]{bosse2026automating}
-Nikos~I. Bosse, Peter M{\"u}hlbacher, Jack Wildman, Lawrence Phillips, and Dan
-  Schwarz.
-\newblock Automating forecasting question generation and resolution for {AI}
-  evaluation.
+\bibitem[Bosse et~al.(2026)Bosse, M{\"u}hlbacher, Wildman, et~al.]{bosse2026automating}
+Nikos~I. Bosse, Peter M{\"u}hlbacher, Jack Wildman, et~al.
+\newblock Automating forecasting question generation and resolution for {AI} evaluation.
 \newblock \emph{arXiv preprint arXiv:2601.22444}, 2026.
 
 \bibitem[Chen et~al.(2023)Chen, Ma, Wang, and Cohen]{chen2023pot}
 Wenhu Chen, Xueguang Ma, Xinyi Wang, and William~W. Cohen.
-\newblock Program of thoughts prompting: Disentangling computation from
-  reasoning for numerical reasoning tasks.
-\newblock \emph{Transactions on Machine Learning Research}, 2023.
+\newblock Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks.
+\newblock \emph{TMLR}, 2023.
 
-\bibitem[Gao et~al.(2023)Gao, Madaan, Zhou, Alon, Liu, Yang, Callan, and
-  Neubig]{gao2023pal}
-Luyu Gao, Aman Madaan, Shuyan Zhou, Uri Alon, Pengfei Liu, Yiming Yang, Jamie
-  Callan, and Graham Neubig.
+\bibitem[Gao et~al.(2023)Gao, Madaan, Zhou, et~al.]{gao2023pal}
+Luyu Gao, Aman Madaan, Shuyan Zhou, et~al.
 \newblock {PAL}: Program-aided language models.
-\newblock In \emph{Proceedings of the 40th International Conference on Machine
-  Learning (ICML)}, 2023.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine Learning (ICML)}, 2023.
 
 \bibitem[Kota(2026)]{kota2026oracle}
 Tarun Kota.
-\newblock Design and evaluation of multi-agent {AI} oracle systems for
-  prediction market resolution.
+\newblock Design and evaluation of multi-agent {AI} oracle systems for prediction market resolution.
 \newblock \emph{arXiv preprint arXiv:2605.30802}, 2026.
 
 \bibitem[Nel(2025)]{nel2025kalshibench}
 Lukas Nel.
-\newblock Do large language models know what they don't know? {KalshiBench}: A
-  new benchmark for evaluating epistemic calibration via prediction markets.
+\newblock Do large language models know what they don't know? {KalshiBench}: A new benchmark for evaluating epistemic calibration via prediction markets.
 \newblock \emph{arXiv preprint arXiv:2512.16030}, 2025.
 
 \bibitem[{OpenAI}(2025)]{openai2025gptoss}
@@ -51,47 +42,32 @@ Lukas Nel.
 
 \bibitem[Pan et~al.(2023)Pan, Albalak, Wang, and Wang]{pan2023logiclm}
 Liangming Pan, Alon Albalak, Xinyi Wang, and William~Yang Wang.
-\newblock {Logic-LM}: Empowering large language models with symbolic solvers
-  for faithful logical reasoning.
-\newblock In \emph{Findings of the Association for Computational Linguistics:
-  EMNLP 2023}, 2023.
+\newblock {Logic-LM}: Empowering large language models with symbolic solvers for faithful logical reasoning.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2023}, 2023.
 
-\bibitem[Tam et~al.(2024)Tam, Wu, Tsai, Lin, Lee, and Chen]{tam2024speak}
-Zhi~Rui Tam, Cheng-Kuang Wu, Yi-Lin Tsai, Chieh-Yen Lin, Hung-yi Lee, and
-  Yun-Nung Chen.
-\newblock Let me speak freely? a study on the impact of format restrictions on
-  performance of large language models.
+\bibitem[Tam et~al.(2024)Tam, Wu, Tsai, et~al.]{tam2024speak}
+Zhi~Rui Tam, Cheng-Kuang Wu, Yi-Lin Tsai, et~al.
+\newblock Let me speak freely? {A} study on the impact of format restrictions on performance of large language models.
 \newblock \emph{arXiv preprint arXiv:2408.02442}, 2024.
 
-\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
-  and Zhou]{wang2023sc}
-Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc~V. Le, Ed~H. Chi, Sharan Narang,
-  Aakanksha Chowdhery, and Denny Zhou.
-\newblock Self-consistency improves chain of thought reasoning in language
-  models.
-\newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2023.
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, et~al.]{wang2023sc}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, et~al.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
 
-\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le,
-  and Zhou]{wei2022cot}
-Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia,
-  Ed~Chi, Quoc~V. Le, and Denny Zhou.
-\newblock Chain-of-thought prompting elicits reasoning in large language
-  models.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, 2022.
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, et~al.]{wei2022cot}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, et~al.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
 
 \bibitem[Willard and Louf(2023)]{willard2023outlines}
 Brandon~T. Willard and R{\'e}mi Louf.
 \newblock Efficient guided generation for large language models.
 \newblock \emph{arXiv preprint arXiv:2307.09702}, 2023.
 
-\bibitem[Wu et~al.(2024)Wu, Qiu, Ross, Aky{\"u}rek, Chen, Wang, Kim, Andreas,
-  and Kim]{wu2024reasoning}
-Zhaofeng Wu, Linlu Qiu, Alexis Ross, Ekin Aky{\"u}rek, Boyuan Chen, Bailin
-  Wang, Najoung Kim, Jacob Andreas, and Yoon Kim.
-\newblock Reasoning or reciting? exploring the capabilities and limitations of
-  language models through counterfactual tasks.
+\bibitem[Wu et~al.(2024)Wu, Qiu, Ross, et~al.]{wu2024reasoning}
+Zhaofeng Wu, Linlu Qiu, Alexis Ross, et~al.
+\newblock Reasoning or reciting? {E}xploring the capabilities and limitations of language models through counterfactual tasks.
 \newblock In \emph{Proceedings of NAACL 2024}, 2024.
 
 \end{thebibliography}
